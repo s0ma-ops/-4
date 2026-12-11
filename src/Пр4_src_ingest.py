@@ -1,3 +1,4 @@
+#src/ingest.py
 def normalize_input(raw):
     """Приводит фото (bytes) или ссылку (str) к словарю.
     Фото -> {"kind": "image", "data": ...}.

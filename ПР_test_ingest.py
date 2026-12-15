@@ -1,3 +1,4 @@
+#test-ingest
 import pytest
 from src.ingest import normalize_input
 

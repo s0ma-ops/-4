@@ -1,4 +1,5 @@
 # src/ingest.py
+<<<<<<< Updated upstream
 
 def normalize_input(raw):
     """
@@ -9,15 +10,22 @@ def normalize_input(raw):
 
     При неверном типе, битом URL или файле больше 5 МБ поднимает ValueError.
     """
+=======
+def normalize_input(raw):
+>>>>>>> Stashed changes
     if not isinstance(raw, (bytes, str)):
         raise ValueError("Ожидается bytes (фото) или str (ссылка)")
-
+    
     if isinstance(raw, bytes):
         if len(raw) > 5 * 1024 * 1024:
             raise ValueError("Изображение больше 5 МБ")
         return {"kind": "image", "data": raw, "url": None}
+<<<<<<< Updated upstream
 
     # Обработка строки как ссылки
+=======
+    
+>>>>>>> Stashed changes
     if not raw.startswith(("http://", "https://")):
         raise ValueError("Ссылка должна начинаться с http:// или https://")
     

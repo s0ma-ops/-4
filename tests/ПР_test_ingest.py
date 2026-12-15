@@ -1,6 +1,11 @@
 # tests/test_ingest.py
 import pytest
 from src.ingest import normalize_input
+<<<<<<< Updated upstream
+=======
+
+
+>>>>>>> Stashed changes
 def test_normalize_input_image():
     raw = b"\x89PNG\r\n\x1a\n" + b"\x00" * 100
     r = normalize_input(raw)

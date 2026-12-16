@@ -1,32 +1,22 @@
 # src/ingest.py
-<<<<<<< Updated upstream
-
-def normalize_input(raw):
-    """
-    Приводит фото (bytes) или ссылку (str) к словарю.
-
-    Фото -> {"kind": "image", "data": ..., "url": None}.
-    Ссылка -> {"kind": "url", "data": None, "url": ...}.
-
-    При неверном типе, битом URL или файле больше 5 МБ поднимает ValueError.
-    """
-=======
-def normalize_input(raw):
->>>>>>> Stashed changes
-    if not isinstance(raw, (bytes, str)):
-        raise ValueError("Ожидается bytes (фото) или str (ссылка)")
-    
+from dataclasses import dataclass
+class ValidationError(Exception):
+@dataclass
+class NormalizedInput:
+    kind: str  
+    data: bytes = None 
+    url: str = ""    
+def normalize_input(raw: bytes | str) -> NormalizedInput:    
+    MAX_SIZE = 5 * 1024 * 1024
     if isinstance(raw, bytes):
-        if len(raw) > 5 * 1024 * 1024:
-            raise ValueError("Изображение больше 5 МБ")
-        return {"kind": "image", "data": raw, "url": None}
-<<<<<<< Updated upstream
-
-    # Обработка строки как ссылки
-=======
-    
->>>>>>> Stashed changes
-    if not raw.startswith(("http://", "https://")):
-        raise ValueError("Ссылка должна начинаться с http:// или https://")
-    
-    return {"kind": "url", "data": None, "url": raw}
+        if len(raw) > MAX_SIZE:
+            raise ValidationError("Фото превышает лимит 5 МБ")
+        return NormalizedInput(kind="image", data=raw)
+    if isinstance(raw, str):
+        raw = raw.strip()
+        if not raw:
+            raise ValidationError("Ссылка пустая")
+        if not raw.startswith(("http://", "https://")):
+            raise ValidationError("Ссылка должна начинаться с http:// или https://")
+        return NormalizedInput(kind="url", url=raw)
+    raise ValidationError("Вход должен быть bytes (фото) или str (ссылка)")

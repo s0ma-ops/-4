@@ -1,10 +1,11 @@
 # tests/test_ingest.py
+
 import pytest
-from шаг4 import normalize_input, ValidationError, NormalizedInput
+from src.ingest import normalize_input, ValidationError, NormalizedInput
 
 
 def test_normalize_valid_image():
-    img_bytes = b'\x89PNG\r\n\x1a\n' + b'\x00' * 100  
+    img_bytes = b'\x89PNG\r\n\x1a\n' + b'\x00' * 100  # имитация маленького PNG
     result = normalize_input(img_bytes)
     assert isinstance(result, NormalizedInput)
     assert result.kind == "image"

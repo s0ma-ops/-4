@@ -1,10 +1,10 @@
 # tests/test_ingest.py
+import pytest
 import sys
 from pathlib import Path
 
+# Импорты твоего модуля делаем после добавления пути в sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
-import pytest
 from src.ingest import normalize_input, ValidationError, NormalizedInput
 
 

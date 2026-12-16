@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 
 class ValidationError(Exception):
-
+    pass
 
 @dataclass
 class NormalizedInput:

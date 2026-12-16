@@ -10,7 +10,7 @@ from src.ingest import normalize_input, ValidationError, NormalizedInput
 
 
 def test_normalize_valid_image():
-    img_bytes = b'\x89PNG\r\n\x1a\n' + b'\x00' * 100  # имитация маленького PNG
+    img_bytes = b'\x89PNG\r\n\x1a\n' + b'\x00' * 100  
     result = normalize_input(img_bytes)
     assert isinstance(result, NormalizedInput)
     assert result.kind == "image"
@@ -32,5 +32,5 @@ def test_normalize_too_large_image():
 
 
 def test_normalize_invalid_url():
-    with pytest.raises(Первая строка кода):
+    with pytest.raises(ValidationError):
         normalize_input("ftp://example.com/file.jpg")

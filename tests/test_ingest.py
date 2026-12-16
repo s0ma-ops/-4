@@ -32,5 +32,5 @@ def test_normalize_too_large_image():
 
 
 def test_normalize_invalid_url():
-    with pytest.raises(ValidationError):
+    with pytest.raises(Первая строка кода):
         normalize_input("ftp://example.com/file.jpg")

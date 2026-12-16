@@ -1,6 +1,7 @@
 # tests/test_ingest.py
+
 import pytest
-from war4 import normalize_input, ValidationError, NormalizedInput
+from src.ingest import normalize_input, ValidationError, NormalizedInput
 
 
 def test_normalize_valid_image():

@@ -1,6 +1,6 @@
+# src/ingest.py
 class ValidationError(Exception):
     
-
 @dataclass
 class NormalizedInput:
     kind: str         

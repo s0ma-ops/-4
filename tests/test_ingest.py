@@ -1,5 +1,5 @@
 import pytest
-from src.ingest import normalize_input, NormalizedInput, ValidationError
+from src.ingest import normalize_input, ValidationError
 
 
 def test_normalize_input_image():

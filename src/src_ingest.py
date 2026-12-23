@@ -23,8 +23,8 @@ class NormalizedInput:
 
 def normalize_input(raw: Union[bytes, str]) -> NormalizedInput:
     """
-    Приём и нормализация входа: фото -> NormalizedInput(kind='image', data=...),
-    ссылка -> NormalizedInput(kind='url', url=...).
+    Приём и нормализация входа: фото -> NormalizedInput(kind='image',
+    data=...), ссылка -> NormalizedInput(kind='url', url=...).
     При неверном формате/размере -> ValidationError с понятным текстом.
     """
     if isinstance(raw, bytes):
@@ -38,7 +38,9 @@ def normalize_input(raw: Union[bytes, str]) -> NormalizedInput:
             raw.startswith(b'\xff\xd8\xff') or
             raw.startswith(b'\x89PNG\r\n\x1a\n')
         ):
-            raise ValidationError("Файл должен быть в формате JPG или PNG")
+            raise ValidationError(
+                "Файл должен быть в формате JPG или PNG"
+            )
         return NormalizedInput(kind="image", data=raw)
 
     if isinstance(raw, str):

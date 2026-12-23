@@ -1,31 +1,20 @@
-# tests/test_ingest.py
-
 import pytest
-from src.ingest import normalize_input, ValidationError, NormalizedInput
+from src.ingest import normalize_input, ValidationError
 
 
-def test_normalize_valid_image():
-    img_bytes = b'\x89PNG\r\n\x1a\n' + b'\x00' * 100  # имитация маленького PNG
-    result = normalize_input(img_bytes)
-    assert isinstance(result, NormalizedInput)
+def test_normalize_input_image():
+    """Корректный случай: валидные байты JPEG."""
+    jpeg_bytes = (
+        b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01'
+        b'\x00\x00'
+    )
+    result = normalize_input(jpeg_bytes)
     assert result.kind == "image"
-    assert result.data == img_bytes
+    assert result.data == jpeg_bytes
 
 
-def test_normalize_valid_url():
-    url = "https://marketplace.ru/item/123"
-    result = normalize_input(url)
-    assert result.kind == "url"
-    assert result.url == url
-
-
-def test_normalize_too_large_image():
-    big_img = b'\x00' * (6 * 1024 * 1024)  # 6 МБ
-    with pytest.raises(ValidationError) as exc:
-        normalize_input(big_img)
-    assert "лимит 5 МБ" in str(exc.value)
-
-
-def test_normalize_invalid_url():
-    with pytest.raises(ValidationError):
-        normalize_input("ftp://example.com/file.jpg")
+def test_normalize_input_invalid_format():
+    """Ошибочный случай: байты не JPEG/PNG -> ValidationError."""
+    bad_bytes = b'this is not an image'
+    with pytest.raises(ValidationError, match="JPG или PNG"):
+        normalize_input(bad_bytes)

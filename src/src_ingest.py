@@ -31,10 +31,12 @@ def normalize_input(raw: Union[bytes, str]) -> NormalizedInput:
         max_size = 5 * 1024 * 1024  # 5 МБ
         if len(raw) > max_size:
             raise ValidationError(
-                f"Размер файла превышает лимит {max_size // (1024 * 1024)} МБ"
+                f"Размер файла превышает лимит "
+                f"{max_size // (1024 * 1024)} МБ"
             )
         if not (
-            raw.startswith(b'\xff\xd8\xff') or raw.startswith(b'\x89PNG\r\n\x1a\n')
+            raw.startswith(b'\xff\xd8\xff') or
+            raw.startswith(b'\x89PNG\r\n\x1a\n')
         ):
             raise ValidationError("Файл должен быть в формате JPG или PNG")
         return NormalizedInput(kind="image", data=raw)
@@ -46,7 +48,8 @@ def normalize_input(raw: Union[bytes, str]) -> NormalizedInput:
         parsed = urlparse(raw)
         if not parsed.scheme or not parsed.netloc:
             raise ValidationError(
-                "Некорректный формат URL. Укажите полную ссылку с http/https."
+                "Некорректный формат URL. Укажите полную ссылку "
+                "с http/https."
             )
         allowed_domains = [
             'wildberries.ru',
@@ -57,11 +60,12 @@ def normalize_input(raw: Union[bytes, str]) -> NormalizedInput:
         domain = parsed.netloc.lower().replace('www.', '')
         if not any(domain.endswith(d) for d in allowed_domains):
             raise ValidationError(
-                f"Ссылки принимаются только с маркетплейсов: "
+                "Ссылки принимаются только с маркетплейсов: "
                 f"{', '.join(allowed_domains)}"
             )
         return NormalizedInput(kind="url", url=raw)
 
     raise ValidationError(
-        "Входные данные должны быть либо байтами изображения, либо строкой-ссылкой."
+        "Входные данные должны быть либо байтами изображения, "
+        "либо строкой-ссылкой."
     )

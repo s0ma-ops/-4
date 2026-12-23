@@ -11,7 +11,7 @@ def test_normalize_input_image():
 
 
 def test_normalize_input_invalid_format():
-    """Ошибочный случай: байты не JPEG/PNG -> ValidationError с понятным текстом."""
-    bad_bytes = b'это не картинка, а текст'
+    """Ошибочный случай: байты не JPEG/PNG -> ValidationError."""
+    bad_bytes = b'this is not an image'
     with pytest.raises(ValidationError, match="JPG или PNG"):
         normalize_input(bad_bytes)
